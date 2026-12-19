@@ -1,0 +1,6 @@
+{
+  "name": "CampusVault – Your College Digital Library",
+  "description": "Centralized college digital library organizing department, year, semester, section, and subject-wise study materials and previous year question papers with Gemini AI automatic document verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

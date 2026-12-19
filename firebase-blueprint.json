@@ -1,0 +1,334 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered student, teacher, or administrator profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "role": { "type": "string", "enum": ["student", "teacher", "reviewer", "admin"] },
+        "requestedRole": { "type": "string", "enum": ["student", "teacher", "reviewer"] },
+        "department": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "year": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "section": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "rollOrEmployeeId": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "requestedRole", "department", "year", "section", "rollOrEmployeeId", "createdAt", "updatedAt"]
+    },
+    "Regulation": {
+      "title": "Regulation",
+      "description": "Academic university regulation (e.g. R23, HM23).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "isActive": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "name", "description", "isActive", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Academic department with available sections.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "shortDescription": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "sections": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "name", "shortDescription", "sections", "isActive", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Official curriculum subject stored separately from uploaded files.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "regulation": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "departmentCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "year": { "type": "string", "enum": ["1st Year", "2nd Year", "3rd Year", "4th Year"] },
+        "semester": { "type": "string", "enum": ["Semester 1", "Semester 2"] },
+        "subjectType": { "type": "string", "enum": ["Theory", "Practical", "Laboratory", "Elective", "Audit", "Internship", "Project"] },
+        "curriculumSection": { "type": "string", "enum": ["Core", "Professional Elective", "Open Elective", "Skill Enhancement", "Audit Course", "Honours", "Minor", "Internship & Project"] },
+        "electiveGroup": { "type": "string", "maxLength": 30 },
+        "isOfferedByCollege": { "type": "boolean" },
+        "credits": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "name", "regulation", "departmentCode", "year", "semester", "subjectType", "curriculumSection", "electiveGroup", "isOfferedByCollege", "credits", "isActive", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Material": {
+      "title": "Material",
+      "description": "Uploaded academic material linked to a unique subjectId with AI verification metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 600 },
+        "regulation": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "departmentCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "year": { "type": "string", "enum": ["1st Year", "2nd Year", "3rd Year", "4th Year"] },
+        "semester": { "type": "string", "enum": ["Semester 1", "Semester 2"] },
+        "section": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "subjectName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Official Syllabus",
+            "Teacher Notes",
+            "Unit-wise Notes",
+            "Previous Year Question Papers",
+            "Important Questions",
+            "PPT Presentations",
+            "Assignments",
+            "Lab Manuals",
+            "Lab Programs and Records",
+            "Model Question Papers",
+            "Reference Materials",
+            "Video Lectures",
+            "Student Contributions"
+          ]
+        },
+        "unitOrLabSection": { "type": "string", "maxLength": 40 },
+        "fileType": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "fileSizeBytes": { "type": "number" },
+        "fileId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fileUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "sha256": { "type": "string", "maxLength": 64 },
+        "uploaderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploaderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "uploaderRole": { "type": "string", "enum": ["student", "teacher", "reviewer", "admin"] },
+        "verificationStatus": { "type": "string", "enum": ["ai_verified", "needs_review", "rejected"] },
+        "verificationExplanation": { "type": "string", "maxLength": 600 },
+        "duplicateCheckResult": { "type": "string", "maxLength": 240 },
+        "teacherVerified": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "downloadCount": { "type": "number" },
+        "verifiedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "title", "description", "regulation", "departmentCode", "year", "semester", "section",
+        "subjectId", "subjectCode", "subjectName", "category", "unitOrLabSection",
+        "fileType", "fileName", "fileSizeBytes", "fileId", "fileUrl", "sha256",
+        "uploaderId", "uploaderName", "uploaderRole", "verificationStatus",
+        "verificationExplanation", "duplicateCheckResult", "teacherVerified",
+        "isPublished", "downloadCount", "verifiedAt", "createdAt", "updatedAt"
+      ]
+    },
+    "QuestionPaper": {
+      "title": "QuestionPaper",
+      "description": "Previous year university or internal examination question paper linked to subjectId.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "regulation": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "departmentCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "year": { "type": "string", "enum": ["1st Year", "2nd Year", "3rd Year", "4th Year"] },
+        "semester": { "type": "string", "enum": ["Semester 1", "Semester 2"] },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "subjectName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "examType": {
+          "type": "string",
+          "enum": ["Mid 1", "Mid 2", "Semester End", "Supplementary", "Model Examination"]
+        },
+        "examYear": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "fileSizeBytes": { "type": "number" },
+        "fileId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fileUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "sha256": { "type": "string", "maxLength": 64 },
+        "uploaderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploaderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "verificationStatus": { "type": "string", "enum": ["ai_verified", "needs_review", "rejected"] },
+        "verificationExplanation": { "type": "string", "maxLength": 600 },
+        "duplicateCheckResult": { "type": "string", "maxLength": 240 },
+        "isPublished": { "type": "boolean" },
+        "downloadCount": { "type": "number" },
+        "verifiedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "title", "regulation", "departmentCode", "year", "semester",
+        "subjectId", "subjectCode", "subjectName", "examType", "examYear",
+        "fileName", "fileSizeBytes", "fileId", "fileUrl", "sha256",
+        "uploaderId", "uploaderName", "verificationStatus", "verificationExplanation",
+        "duplicateCheckResult", "isPublished", "downloadCount", "verifiedAt", "createdAt", "updatedAt"
+      ]
+    },
+    "VerificationLog": {
+      "title": "VerificationLog",
+      "description": "Audit log of Gemini AI verification runs and administrator overrides.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetCollection": { "type": "string", "enum": ["materials", "questionPapers"] },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "materialTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "uploaderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploaderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "uploaderEmail": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "uploaderRole": { "type": "string", "enum": ["student", "teacher", "reviewer", "admin"] },
+        "regulation": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "departmentCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "subjectCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "subjectName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "aiStatus": { "type": "string", "enum": ["ai_verified", "needs_review", "rejected"] },
+        "finalStatus": { "type": "string", "enum": ["ai_verified", "needs_review", "rejected", "admin_approved", "admin_rejected"] },
+        "explanation": { "type": "string", "maxLength": 800 },
+        "duplicateResult": { "type": "string", "maxLength": 240 },
+        "extractedSummary": { "type": "string", "maxLength": 500 },
+        "overriddenBy": { "type": "string", "maxLength": 128 },
+        "overrideNote": { "type": "string", "maxLength": 300 },
+        "verifiedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "targetCollection", "targetId", "documentName", "materialTitle",
+        "uploaderId", "uploaderName", "uploaderEmail", "uploaderRole",
+        "regulation", "departmentCode", "subjectId", "subjectCode", "subjectName",
+        "aiStatus", "finalStatus", "explanation", "duplicateResult", "extractedSummary",
+        "overriddenBy", "overrideNote", "verifiedAt", "createdAt", "updatedAt"
+      ]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "User-saved bookmark for a material or question paper.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["material", "questionPaper"] },
+        "itemId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "departmentCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "categoryOrExamType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "itemType", "itemId", "title", "departmentCode", "subjectName", "categoryOrExamType", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official college or department announcement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "departmentCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "priority": { "type": "string", "enum": ["Normal", "Important", "Examination"] },
+        "isActive": { "type": "boolean" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "body", "departmentCode", "priority", "isActive", "authorId", "authorName", "createdAt", "updatedAt"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "Student or teacher contact and material request submission.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "topic": { "type": "string", "enum": ["Missing Material", "Technical Issue", "Question Paper Request", "General Feedback"] },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "email", "topic", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Setting": {
+      "title": "Setting",
+      "description": "Application configuration flags such as student upload policy.",
+      "type": "object",
+      "properties": {
+        "studentUploadsEnabled": { "type": "boolean" },
+        "autoPublishVerifiedStudents": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUploadsEnabled", "autoPublishVerifiedStudents", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles containing PII and RBAC role assignments."
+    },
+    "/regulations/{regId}": {
+      "schema": { "$ref": "#/entities/Regulation" },
+      "description": "Academic regulations (R23, HM23, and administrator-added regulations)."
+    },
+    "/departments/{deptId}": {
+      "schema": { "$ref": "#/entities/Department" },
+      "description": "Academic departments configured for CampusVault."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Official curriculum subjects stored separately from uploaded files."
+    },
+    "/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/Material" },
+      "description": "Study materials linked to subjectId across 13 academic categories."
+    },
+    "/questionPapers/{paperId}": {
+      "schema": { "$ref": "#/entities/QuestionPaper" },
+      "description": "Previous year examination question papers linked to subjectId."
+    },
+    "/verificationLogs/{logId}": {
+      "schema": { "$ref": "#/entities/VerificationLog" },
+      "description": "AI verification audit trail and administrator override history."
+    },
+    "/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "User-specific bookmarked study materials and question papers."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "College and departmental announcements."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/Feedback" },
+      "description": "User feedback, material requests, and support inquiries."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/Setting" },
+      "description": "Global CampusVault settings."
+    }
+  }
+}
